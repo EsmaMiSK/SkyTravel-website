@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkyTravel Offers</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/style-L.css">
+  <link rel="stylesheet" href="CSS/style-BBB.css">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <!-- LOGO ICON PATH -->
+         <a href="index.html">
+        <img src="img/project_logo.png" alt="logo">
+         </a>
+
+    </div>
+
+    <nav>
+
+    <a href="index.html#home" id="homeLink">Home</a>
+
+    <a href="index.html#destinations" id="destinationsLink">
+        Destinations
+    </a>
+
+    <a href="index.html#packages" id="packagesLink">
+        Packages
+    </a>
+
+    <a href="index.html#offers" id="offersLink" class="active">
+        Offers
+    </a>
+
+    <a href="index.html#contact" id="contactLink">
+        Contact
+    </a>
+
+    </nav>
+
+
+     <div class="search-container">
+            <input type="text" placeholder="Search..." class="search-input">
+            <div class="user-avatar">👤</div>
+        </div>
+    </nav>
+</header>
+
+
+<section class="offers-section">
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search offers, countries, or packages..."
+      onkeyup="searchPackage()">
+  </div>
+
+  <h2 class="section-title">All Offers</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="img-box">
+        <img src="img/image13.jpeg" alt="Maldives">
+        <div class="discount">40%<br>OFF</div>
+      </div>
+
+      <span class="location">Maldives</span>
+      <h3>Summer in Maldives</h3>
+      <p class="desc">Enjoy 5 nights in Maldives</p>
+
+      <div class="features">
+        <span>★★★★★<br>5-Star Resort</span>
+        <span>Water Activities</span>
+        <span>Breakfast Included</span>
+        <span>Airport Transfer</span>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <small>From</small>
+          <h4>7,200SR</h4>
+        </div>
+        <del>12,000SR</del>
+        <span class="nights">5 Nights</span>
+      </div>
+
+      <button class="offer-btn" onclick="bookPackage('Summer in Maldives')">Book now</button>
+    </div>
+
+    <div class="card">
+      <div class="img-box">
+        <img src="img/image14.jpeg" alt="Japan">
+        <div class="discount">50%<br>OFF</div>
+      </div>
+
+      <span class="location">Japan</span>
+      <h3>Japan Discovery</h3>
+      <p class="desc">Explore Tokyo, Kyoto and more with this amazing 10 days tour package</p>
+
+      <div class="features">
+        <span>★★★★★<br>4-Star Hotel</span>
+        <span>City Tours</span>
+        <span>Daily Breakfast</span>
+        <span>Bullet Train Pass</span>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <small>From</small>
+          <h4>10,000SR</h4>
+        </div>
+        <del>20,000SR</del>
+        <span class="nights">10 Nights</span>
+      </div>
+
+      <button class="offer-btn" onclick="bookPackage('Japan Discovery')">Book now</button>
+    </div>
+
+    <div class="card">
+      <div class="img-box">
+        <img src="img/image15.jpeg" alt="Cape Town">
+        <div class="discount">25%<br>OFF</div>
+      </div>
+
+      <span class="location">Cape Town</span>
+      <h3>Cape Town Escape</h3>
+      <p class="desc">Discovery cape Town’s beauty</p>
+
+      <div class="features">
+        <span>★★★★★<br>4-Star Hotel</span>
+        <span>City Tours</span>
+        <span>Breakfast Included</span>
+        <span>Airport Transfer</span>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <small>From</small>
+          <h4>6,750SR</h4>
+        </div>
+        <del>10,000SR</del>
+        <span class="nights">6 Nights</span>
+      </div>
+
+      <button class="offer-btn" onclick="bookPackage('Cape Town Escape')">Book now</button>
+    </div>
+
+    <div class="card">
+      <div class="img-box">
+        <img src="img/image16.jpeg" alt="Switzerland">
+        <div class="discount">35%<br>OFF</div>
+      </div>
+
+      <span class="location">Switzerland</span>
+      <h3>Swiss Alps Retreat</h3>
+      <p class="desc">Experience the breathtaking Swiss Alps with rides, lakes & more</p>
+
+      <div class="features">
+        <span>★★★★★<br>5-Star Hotel</span>
+        <span>Scenic Rides</span>
+        <span>Breakfast Included</span>
+        <span>Airport Transfer</span>
+      </div>
+
+      <div class="price-row">
+        <div>
+          <small>From</small>
+          <h4>9,750SR</h4>
+        </div>
+        <del>15,000SR</del>
+        <span class="nights">5 Nights</span>
+      </div>
+
+      <button class="offer-btn" onclick="bookPackage('Swiss Alps Retreat')">Book now</button>
+    </div>
+
+  </div>
+
+  <p id="message"></p>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

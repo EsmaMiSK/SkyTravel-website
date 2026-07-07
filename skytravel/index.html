@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTravel</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <!-- LOGO ICON PATH -->
+        <a href="index.html">
+        <img src="img/project_logo.png" alt="logo">
+        </a>
+    </div>
+
+    <nav>
+
+    <a href="#home" id="homeLink">Home</a>
+
+    <a href="#destinations" id="destinationsLink">
+        Destinations
+    </a>
+
+    <a href="#packages" id="packagesLink">
+        Packages
+    </a>
+
+    <a href="#offers" id="offersLink">
+        Offers
+    </a>
+
+    <a href="#contact" id="contactLink">
+        Contact
+    </a>
+
+    </nav>
+
+    <div class="nav-buttons">
+
+    <button class="login-btn"
+            onclick="window.location.href='login.html'">
+        Login
+    </button>
+
+    <button class="signup-btn"
+            onclick="window.location.href='signup.html'">
+        Sign Up
+    </button>
+
+</div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+    <!-- HERO IMAGE PATH -->
+    <img src="img/snow.png" alt="hero">
+
+    <div class="hero-text">
+
+        <h1>Explore the World</h1>
+
+        <p>
+            Discover new places and unforgettable
+            experiences
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH BOX ================= -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <div class="trip-types">
+
+            <span>One-way</span>
+
+            <span class="active-trip">
+                Round trip
+            </span>
+
+            <span>Multi-city</span>
+
+        </div>
+
+
+        <div class="search-fields">
+
+            <!-- FROM -->
+
+            <div class="field">
+
+                <label>From</label>
+
+                <select>
+
+                    <option>New York</option>
+                    <option>London</option>
+                    <option>Paris</option>
+                    <option>Tokyo</option>
+                    <option>Dubai</option>
+                    <option>Riyadh</option>
+                    <option>Jeddah</option>
+                    <option>Istanbul</option>
+                    <option>Rome</option>
+                    <option>Singapore</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TO -->
+
+            <div class="field">
+
+                <label>To</label>
+
+                <select>
+
+                    <option>London</option>
+                    <option>New York</option>
+                    <option>Paris</option>
+                    <option>Tokyo</option>
+                    <option>Dubai</option>
+                    <option>Riyadh</option>
+                    <option>Jeddah</option>
+                    <option>Istanbul</option>
+                    <option>Rome</option>
+                    <option>Singapore</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="field">
+
+                <label>Calendar</label>
+
+                <input type="date">
+
+            </div>
+
+
+            <!-- TRAVELERS -->
+
+            <div class="field travelers-field">
+
+                <label>Travelers</label>
+
+                <button type="button" id="travelersBtn">
+
+                    <span id="travelerCount">
+                       1 Traveler
+                    </span>
+
+                    <span class="arrow">&#9662;</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- CLASS -->
+
+            <div class="field">
+
+                <label>Class</label>
+
+                <select>
+
+                    <option>Economy</option>
+                    <option>Business</option>
+                    <option>First Class</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button class="search-btn">
+
+            Search Flights
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TRAVELER POPUP ================= -->
+
+<div class="traveler-popup" id="travelerPopup">
+
+    <div class="traveler-row">
+
+        <span>Adults</span>
+
+        <div>
+            <button type="button" onclick="changeCount('adult',-1)">-</button>
+            <span id="adultCount">1</span>
+            <button type="button" onclick="changeCount('adult',1)">+</button>
+        </div>
+
+    </div>
+
+
+    <div class="traveler-row">
+
+        <span>Youth</span>
+
+        <div>
+            <button type="button" onclick="changeCount('youth',-1)">-</button>
+            <span id="youthCount">0</span>
+            <button type="button" onclick="changeCount('youth',1)">+</button>
+        </div>
+
+    </div>
+
+
+    <div class="traveler-row">
+
+        <span>Children</span>
+
+        <div>
+            <button type="button" onclick="changeCount('child',-1)">-</button>
+            <span id="childCount">0</span>
+            <button type="button" onclick="changeCount('child',1)">+</button>
+        </div>
+
+    </div>
+
+
+    <button type="button"
+            id="confirmTravelers"
+            class="confirm-btn">
+
+        Confirm
+
+    </button>
+
+</div>
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-us">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+
+            <!-- ICON PATH -->
+            <div class="icon-circle">
+               <img src="img/price-tag.png">
+            </div>
+            <div class="feature-text">
+
+            <h4>Best Prices</h4>
+
+            <p>We guarantee the best prices for your trip.</p>
+            </div>
+
+        </div>
+
+        <div class="feature">
+            <div class="icon-circle">
+                <img src="img/headphone.png">
+            </div>
+            <div class="feature-text">
+
+            <h4>24/7 Support</h4>
+
+            <p>Our team is available around the clock.</p>
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="icon-circle">
+                <img src="img/protect.png">
+            </div>
+            <div class="feature-text">
+
+            <h4>Secure Payments</h4>
+
+            <p>Your payment are safe with us.</p>
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="icon-circle">
+                <img src="img/calendar.png">
+            </div>
+            <div class="feature-text">
+
+            <h4>Flexible Booking</h4>
+
+            <p>Change your plans easily.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Popular Destinations ================= -->
+<section id="destinations" class="destinations">
+
+    <div class="section-title">
+        <a href="destinations.html" class="section-title">
+        <h2>Popular Destinations</h2>
+        <span>→</span>
+        </a>
+    </div>
+
+    <div class="destination-cards">
+
+        <div class="destination-card">
+
+            <img src="img/image1.png" alt="Paris">
+
+            <div class="destination-name">
+                Paris, France
+            </div>
+
+        </div>
+
+        <div class="destination-card">
+
+            <img src="img/image2.png" alt="Dubai">
+
+            <div class="destination-name">
+                Dubai, UAE
+            </div>
+
+        </div>
+
+        <div class="destination-card">
+
+            <img src="img/image3.png" alt="Shanghai">
+
+            <div class="destination-name">
+                Shanghai, China
+            </div>
+
+        </div>
+
+        <div class="destination-card">
+
+            <img src="img/image4.png" alt="Istanbul">
+
+            <div class="destination-name">
+                Istanbul, Turkey
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Packages ================= -->
+<section id="packages" class="packages">
+    <div class="packages-container">
+
+    <a href="peckages.html" class="section-title">
+        <h2>Packages</h2>
+        <span>→</span>
+    </a>
+
+    <div class="package-grid">
+
+        <!-- Card 1 -->
+
+        <div class="package-card">
+
+            <img src="img/image5.png" alt="London">
+
+            <div class="package-content">
+
+                <h3>London Trip</h3>
+
+                <p class="package-price">
+                    From 5000SR
+                </p>
+
+                <div class="package-footer">
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>65k reviews</span>
+                    </div>
+
+                    <button class="book-btn" onclick="window.location.href='trip-details.html'">
+                        Book Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Card 2 -->
+
+        <div class="package-card">
+
+            <img src="img/image6.png" alt="Istanbul">
+
+            <div class="package-content">
+
+                <h3>Istanbul Trip</h3>
+
+                <p class="package-price">
+                    From 4500SR
+                </p>
+
+                <div class="package-footer">
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>45k reviews</span>
+                    </div>
+
+                    <button class="book-btn">
+                        Book now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Card 3 -->
+
+        <div class="package-card">
+
+            <img src="img/image7.png" alt="Cape Town">
+
+            <div class="package-content">
+
+                <h3>Cape Town</h3>
+
+                <p class="package-price">
+                    From 3600SR
+                </p>
+
+                <div class="package-footer">
+
+                    <div class="rating">
+                        ★★★☆☆
+                        <span>27k reviews</span>
+                    </div>
+
+                    <button class="book-btn">
+                        Book now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Card 4 -->
+
+        <div class="package-card">
+
+            <img src="img/image8.png" alt="Toronto">
+
+            <div class="package-content">
+
+                <h3>Toronto Trip</h3>
+
+                <p class="package-price">
+                    From 2000SR
+                </p>
+
+                <div class="package-footer">
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>129k reviews</span>
+                    </div>
+
+                    <button class="book-btn">
+                        Book now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    </div>
+
+</section>
+
+<!-- ================= Offers ================= -->
+
+<section id="offers" class="offers">
+
+    <div class="offers-container">
+        <a href="offers.html" class="section-title">
+            
+            <h2>Offers</h2>
+
+            <span>→</span>
+            
+        </a>
+    </div>
+
+        <div class="offers-grid">
+
+            <!-- Card 1 -->
+
+            <div class="offer-card">
+
+                <img src="img/image9.png" alt="Offer">
+
+                <div class="discount-badge">
+                    30% OFF
+                </div>
+
+                <div class="country-badge">
+                    Maldives
+                </div>
+
+                <div class="offer-content">
+
+                    <h3>Summer in Maldives</h3>
+
+                    <p>
+                        Enjoy 5 nights in a luxury resort.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <span>7,200 SR</span>
+
+                        <span>5 Nights</span>
+
+                    </div>
+
+                    <button class="offer-btn">
+                        Show Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 2 -->
+
+            <div class="offer-card">
+
+                <img src="img/image10.png" alt="Offer">
+
+                <div class="discount-badge">
+                    25% OFF
+                </div>
+
+                <div class="country-badge">
+                    Bali
+                </div>
+
+                <div class="offer-content">
+
+                    <h3>Discover Bali</h3>
+
+                    <p>
+                        Relax on Bali's beautiful beaches.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <span>5,500 SR</span>
+
+                        <span>4 Nights</span>
+
+                    </div>
+
+                    <button class="offer-btn">
+                        Show Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 3 -->
+
+            <div class="offer-card">
+
+                <img src="img/image11.png" alt="Offer">
+
+                <div class="discount-badge">
+                    20% OFF
+                </div>
+
+                <div class="country-badge">
+                    Switzerland
+                </div>
+
+                <div class="offer-content">
+
+                    <h3>Swiss Adventure</h3>
+
+                    <p>
+                        Explore mountains and lakes.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <span>8,900 SR</span>
+
+                        <span>6 Nights</span>
+
+                    </div>
+
+                    <button class="offer-btn">
+                        Show Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Card 4 -->
+
+            <div class="offer-card">
+
+                <img src="img/image12.png" alt="Offer">
+
+                <div class="discount-badge">
+                    35% OFF
+                </div>
+
+                <div class="country-badge">
+                    Thailand
+                </div>
+
+                <div class="offer-content">
+
+                    <h3>Thailand Escape</h3>
+
+                    <p>
+                        Experience tropical paradise.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <span>4,800 SR</span>
+
+                        <span>5 Nights</span>
+
+                    </div>
+
+                    <button class="offer-btn">
+                        Show Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact-section">
+
+    <h2 class="contact-title">
+        Contact Us
+    </h2>
+
+    <div class="contact-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="contact-form">
+
+            <h3>Send us a message</h3>
+
+            <p>
+                Do you have a question? A complaint?
+                Or need help? Feel free to contact us.
+            </p>
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <span id="emailError"></span>
+
+            <label>Contact Details</label>
+
+            <div class="phone-row">
+
+                <select>
+                    <option>+966</option>
+                    <option>+971</option>
+                    <option>+20</option>
+                    <option>+44</option>
+                </select>
+
+                <input type="text"
+                placeholder="Enter your contact number">
+
+            </div>
+
+            <label>How we can help?</label>
+
+            <textarea placeholder="Enter your message"></textarea>
+
+            <button class="send-btn" id="sendMessageBtn">
+                Send a Message
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="contact-info">
+
+            <h3>
+                Hi! We are always here
+                to help you.
+            </h3>
+
+            <div class="info-box">
+                <img src="img/telephone.png">
+                <div>
+                Hotline:
+                <br>
+                +966 45 456 8762
+                </div>
+            </div>
+
+            <div class="info-box">
+                <img src="img/sms.png">
+                <div>
+                SMS / Whatsapp:
+                <br>
+                +966 45 326 0951
+                </div>
+            </div>
+
+            <div class="info-box">
+                <img src="img/mail.png">
+                <div>
+                Email:
+                <br>
+                support@skytravel.com
+                </div>
+            </div>
+
+            <hr>
+
+            <h4>Connect with us</h4>
+
+            <div class="social-icons">
+
+                <!-- ICONS -->
+
+                <img src="img/facebook.png">
+                <img src="img/twitter.png">
+                <img src="img/instagram.png">
+                <img src="img/snapchat.png">
+                <img src="img/tik-tok.png">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- LOGO AREA -->
+
+        <div class="footer-about">
+
+            <!-- PROJECT LOGO -->
+
+            <img
+            src="img/project_logo.png"
+            alt="logo"
+            class="footer-logo">
+
+            <p>
+
+                Discover the world with affordable
+                flights, exclusive travel packages,
+                and seamless booking experiences.
+
+            </p>
+
+            <div class="footer-social">
+
+                <img src="img/facebook (1).png">
+                <img src="img/instagram (1).png">
+                <img src="img/twitter (1).png">
+
+            </div>
+
+        </div>
+
+
+        <!-- LINKS -->
+
+        <div class="footer-links">
+
+            <h4>Quick Links</h4>
+
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#offers">Offers</a>
+            <a href="#contact">Contact Us</a>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <div class="footer-links">
+
+            <h4>Support</h4>
+
+            <p>Help Center</p>
+            <p>Booking Guide</p>
+            <p>Terms & Conditions</p>
+            <p>Privacy Policy</p>
+
+        </div>
+
+
+        <!-- NEWSLETTER -->
+
+        <div class="footer-newsletter">
+
+            <h4>Subscribe to our Newsletter</h4>
+
+            <p>
+
+                Stay updated with the latest travel
+                deals and exclusive offers.
+
+            </p>
+
+            <div class="newsletter-box">
+
+                <input type="email" id="newsletterEmail" placeholder="Enter your email">
+
+                <button id="subscribeBtn">
+                    Subscribe
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+    <span>
+
+        © 2026 SkyTravel | Designed with ❤ by SkyTravel Team
+
+    </span>
+
+    <div class="payment-icons">
+        <span>
+            We accept 
+        </span>
+
+        <!-- VISA ICON -->
+        <img src="img/visa.png">
+
+        <!-- APPLE PAY ICON -->
+        <img src="img/apple-pay.png">
+
+    </div>
+
+</div>
+
+
+</footer>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

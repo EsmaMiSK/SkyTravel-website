@@ -1,0 +1,316 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#f7f9fc;
+}
+
+nav a.active{
+    color:#0647c9;
+    font-weight:bold;
+}
+
+.search-box{
+  width:510px;
+  height:48px;
+  background:white;
+  border-radius:25px;
+  box-shadow:0 5px 10px rgba(0,0,0,.25);
+  display:flex;
+  align-items:center;
+  padding:0 35px;
+  margin-left:120px;
+  margin-top:30px; 
+}
+
+.search-box span{
+  color:#777;
+  font-size:25px;
+  margin-right:20px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  width:100%;
+  font-size:14px;
+}
+
+.section-title{
+  color:#0647c9;
+  margin:25px 0 25px 40px;
+  font-size:19px;
+  font-weight:normal;
+  margin-left:120px;
+}
+
+.cards{
+  display:flex;
+  gap:25px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:40%;
+  background:white;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 5px 10px rgba(0,0,0,.25);
+  padding-bottom:20px;
+}
+
+.img-box{
+  position:relative;
+}
+
+.img-box img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+}
+
+.discount{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:#35d05b;
+  color:white;
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+  padding-top:9px;
+  line-height:17px;
+}
+
+.location{
+  background:#0647c9;
+  color:white;
+  padding:4px 8px;
+  border-radius:12px;
+  display:inline-block;
+  margin:14px 18px 5px;
+  font-size:13px;
+}
+
+.card h3{
+  color:#0647c9;
+  font-size:25px;
+  margin:5px 18px 0;
+  font-weight:normal;
+}
+
+.desc{
+  color:#555;
+  font-size:17px;
+  margin:0 18px 15px;
+  min-height:45px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:0 25px 25px;
+}
+
+.features span{
+  background:#eeeeee;
+  color:#0647c9;
+  border-radius:9px;
+  text-align:center;
+  padding:8px 5px;
+  font-size:13px;
+}
+
+.price-row{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin:0 25px 18px;
+}
+
+.price-row small{
+  color:#666;
+  font-size:14px;
+}
+
+.price-row h4{
+  color:#0647c9;
+  font-size:20px;
+  font-weight:normal;
+}
+
+.price-row del{
+  color:#b36d6d;
+  font-size:12px;
+}
+
+.nights{
+  color:#777;
+  font-size:12px;
+}
+
+.offer-btn{
+    width:60%;
+    height:36px;
+    border:none;
+    background:#0647c9;
+    color:white;
+    border-radius:18px;
+    display:block;
+    margin:auto;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.offer-btn:active{
+    transform:scale(.96);
+}
+
+#message{
+  text-align:center;
+  margin-top:20px;
+  color:#0647c9;
+  font-size:20px;
+  font-weight:bold;
+}
+
+
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f8f7f7;
+font-family:Georgia, serif;
+}
+
+.page{
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.logo-top{
+margin-top:90px;
+width:300px;
+}
+
+.logo-top h2{
+font-size:55px;
+color:#0B2A66;
+}
+
+.logo-top p{
+font-size:18px;
+letter-spacing:6px;
+color:#0B2A66;
+}
+
+.logo-top h1{
+font-size:60px;
+color:#0B2A66;
+}
+
+.box{
+width:500px;
+background:#f4f4f4;
+padding:40px;
+margin-top:20px;
+box-shadow:0 0 15px rgba(0,0,0,.08);
+}
+
+.box h3{
+text-align:center;
+font-size:50px;
+color:#0B2A66;
+margin-bottom:35px;
+}
+
+.input{
+margin-bottom:20px;
+}
+
+.input input{
+width:100%;
+height:50px;
+border:none;
+padding-left:15px;
+background:white;
+outline:none;
+}
+
+.forgot{
+display:block;
+text-align:right;
+font-size:13px;
+margin-bottom:25px;
+color:#555;
+}
+
+button{
+display:block;
+margin:auto;
+width:230px;
+height:55px;
+border:none;
+background:white;
+font-size:35px;
+font-weight:bold;
+color:#0B2A66;
+cursor:pointer;
+transition:.2s;
+}
+
+button:active{
+transform:scale(.95);
+}
+
+.line{
+display:flex;
+align-items:center;
+margin:25px 0;
+}
+
+.line span{
+flex:1;
+height:1px;
+background:#999;
+}
+
+.line p{
+margin:0 10px;
+font-size:13px;
+}
+
+.link{
+text-align:center;
+margin-top:20px;
+}
+
+.link a{
+color:#0B2A66;
+font-weight:bold;
+text-decoration:none;
+}
+
+#msg{
+text-align:center;
+margin-top:15px;
+color:green;
+}
