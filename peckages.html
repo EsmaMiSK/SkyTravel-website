@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyTravel – Packages</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/style-L.css">
+  <link rel="stylesheet" href="CSS/style-DD.css">
+</head>
+<body>
+<header class="navbar">
+
+    <div class="logo">
+
+        <!-- LOGO ICON PATH -->
+         <a href="index.html">
+        <img src="img/project_logo.png" alt="logo">
+         </a>
+
+    </div>
+
+    <nav>
+
+    <a href="index.html#home" id="homeLink">Home</a>
+
+    <a href="index.html#destinations" id="destinationsLink">
+        Destinations
+    </a>
+
+    <a href="index.html#packages" id="packagesLink" class="active">
+        Packages
+    </a>
+
+    <a href="index.html#offers" id="offersLink">
+        Offers
+    </a>
+
+    <a href="index.html#contact" id="contactLink">
+        Contact
+    </a>
+
+    </nav>
+
+
+     <div class="search-container">
+            <input type="text" placeholder="Search..." class="search-input">
+            <div class="user-avatar">👤</div>
+        </div>
+    </nav>
+</header>
+
+  <div class="search-wrapper">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search destination..." oninput="filterPackages()" />
+
+<div class="search-divider"></div>
+    <button class="btn-filter" id="filterBtn" onclick="toggleFilter()" title="Filter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+    </button>
+    <button class="btn-clear" onclick="clearSearch()" title="Clear">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <h2 class="section-title">Packages</h2>
+
+  <div class="packages-grid" id="pkgGrid">
+    <!-- London -->
+    <div class="pkg-card" data-name="london trip" data-trip="london" data-price="1200" data-rating="4.8" data-nights="5" data-category="highest-rated">
+      <div class="pkg-img-wrap">
+        <img src="img/image22.png" alt="London Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">London Trip</span>
+          <span class="trip-price">1200RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.8</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            5 Nights
+          </div>
+        </div>
+        <button class="btn-details" onclick="goDetails(this)">View Details &gt;</button>
+      </div>
+    </div>
+    <!-- Istanbul -->
+    <div class="pkg-card" data-name="istanbul trip" data-trip="istanbul" data-price="980" data-rating="4.4" data-nights="6" data-category="most-common">
+      <div class="pkg-img-wrap">
+        <img src="img/image23.png" alt="Istanbul Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">Istanbul Trip</span>
+          <span class="trip-price">980RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.4</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            6 Nights
+          </div>
+        </div>
+        <button class="btn-details">View Details &gt;</button>
+      </div>
+    </div>
+    <!-- Cape Town -->
+    <div class="pkg-card" data-name="cape town trip" data-trip="capetown" data-price="1000" data-rating="4.2" data-nights="4" data-category="most-common">
+      <div class="pkg-img-wrap">
+        <img src="img/image24.png" alt="Cape Town Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">Cape Town Trip</span>
+          <span class="trip-price">1000RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.2</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            4 Nights
+          </div>
+        </div>
+        <button class="btn-details">View Details &gt;</button>
+
+</div>
+    </div>
+    <!-- Japan -->
+    <div class="pkg-card" data-name="japan trip" data-trip="japan" data-price="1500" data-rating="4.6" data-nights="7" data-category="highest-rated">
+      <div class="pkg-img-wrap">
+        <img src="img/image25.png" alt="Japan Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">Japan Trip</span>
+          <span class="trip-price">1500RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.6</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            7 Nights
+          </div>
+        </div>
+        <button class="btn-details">View Details &gt;</button>
+      </div>
+    </div>
+    <!-- Egypt -->
+    <div class="pkg-card" data-name="egypt trip" data-trip="egypt" data-price="600" data-rating="4.8" data-nights="10" data-category="most-common">
+      <div class="pkg-img-wrap">
+        <img src="img/image26.png" alt="Egypt Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">Egypt Trip</span>
+          <span class="trip-price">600RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.8</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            10 Nights
+          </div>
+        </div>
+        <button class="btn-details">View Details &gt;</button>
+      </div>
+    </div>
+    <!-- Dubai -->
+    <div class="pkg-card" data-name="dubai trip" data-trip="dubai" data-price="1300" data-rating="4.7" data-nights="4" data-category="highest-rated">
+      <div class="pkg-img-wrap">
+        <img src="img/image27.png" alt="Dubai Trip" />
+        <div class="pkg-title-overlay">
+          <span class="trip-name">Dubai Trip</span>
+          <span class="trip-price">1300RS</span>
+        </div>
+      </div>
+      <div class="pkg-footer">
+        <div class="pkg-meta">
+          <div class="rating"><span>⭐</span><span style="font-size:13px;font-weight:600;">4.7</span></div>
+          <div class="nights">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            4 Nights
+          </div>
+        </div>
+        <button class="btn-details">View Details &gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="no-results" id="noResults">No packages found matching your criteria.</p>
+
+  <div class="filter-overlay" id="filterOverlay" onclick="closeFilterOutside(event)">
+    <div class="filter-panel" id="filterPanel">
+      <h3>Refine Results</h3>
+      <div class="filter-section-label">Category</div>
+      <div class="filter-tags">
+        <div class="filter-tag active" data-cat="highest-rated" onclick="toggleCatTag(this)">Highest rated <span class="tag-x">×</span></div>
+        <div class="filter-tag active" data-cat="most-common" onclick="toggleCatTag(this)">Most common <span class="tag-x">×</span></div>
+      </div>
+
+<div class="filter-section-label">Minimum Rating</div>
+      <div class="rating-list">
+        <label class="rating-row"><input type="checkbox" value="5" onchange="updateRatingFilter()" /><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><span class="rating-count">(171)</span></label>
+        <label class="rating-row"><input type="checkbox" value="4" onchange="updateRatingFilter()" /><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span></div><span class="rating-count">(50)</span></label>
+        <label class="rating-row"><input type="checkbox" value="3" onchange="updateRatingFilter()" /><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span></div><span class="rating-count">(33)</span></label>
+        <label class="rating-row"><input type="checkbox" value="2" onchange="updateRatingFilter()" /><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span></div><span class="rating-count">(20)</span></label>
+        <label class="rating-row"><input type="checkbox" value="1" onchange="updateRatingFilter()" /><div class="stars"><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span></div><span class="rating-count">(9)</span></label>
+      </div>
+      <div class="price-range-row">
+        <span class="price-range-label">Price Range</span>
+        <span class="price-range-arrow">›</span>
+      </div>
+      <div class="price-inputs">
+        <input type="number" id="priceMin" placeholder="Min $" value="100" min="0" />
+        <input type="number" id="priceMax" placeholder="Max $" value="2000" min="0" />
+      </div>
+      <div class="filter-actions">
+        <button class="btn-cancel" onclick="cancelFilter()">CANCEL</button>
+        <button class="btn-apply" onclick="applyFilter()">APPLY</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeCats = new Set(['highest-rated', 'most-common']);
+    let pendingCats = new Set(['highest-rated', 'most-common']);
+    let activeMinRating = 0, pendingMinRating = 0;
+    let activePriceMin = 0, activePriceMax = 99999;
+    let filterOpen = false;
+
+    function filterPackages() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.pkg-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchSearch = card.dataset.name.includes(query);
+        const matchCat = activeCats.size === 0 || activeCats.has(card.dataset.category);
+        const matchRating = parseFloat(card.dataset.rating) >= activeMinRating;
+        const price = parseFloat(card.dataset.price);
+        const matchPrice = price >= activePriceMin && price <= activePriceMax;
+        if (matchSearch && matchCat && matchRating && matchPrice) { card.style.display = 'block'; visible++; }
+        else { card.style.display = 'none'; }
+      });
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function clearSearch() { document.getElementById('searchInput').value = ''; filterPackages(); }
+
+    function toggleFilter() {
+      filterOpen = !filterOpen;
+      document.getElementById('filterOverlay').classList.toggle('open', filterOpen);
+      document.getElementById('filterBtn').classList.toggle('active', filterOpen);
+      pendingCats = new Set(activeCats);
+
+pendingMinRating = activeMinRating;
+      document.getElementById('priceMin').value = activePriceMin === 0 ? 100 : activePriceMin;
+      document.getElementById('priceMax').value = activePriceMax === 99999 ? 2000 : activePriceMax;
+      updateCatTagUI(); updateRatingCheckboxUI();
+    }
+
+    function closeFilterOutside(e) {
+      if (e.target === document.getElementById('filterOverlay')) {
+        filterOpen = false;
+        document.getElementById('filterOverlay').classList.remove('open');
+        document.getElementById('filterBtn').classList.remove('active');
+      }
+    }
+
+    function toggleCatTag(el) {
+      const cat = el.dataset.cat;
+      if (pendingCats.has(cat)) pendingCats.delete(cat); else pendingCats.add(cat);
+      updateCatTagUI();
+    }
+
+    function updateCatTagUI() {
+      document.querySelectorAll('.filter-tag[data-cat]').forEach(t => t.classList.toggle('active', pendingCats.has(t.dataset.cat)));
+    }
+
+    function updateRatingFilter() {
+      const checked = [...document.querySelectorAll('.rating-list input:checked')];
+      pendingMinRating = checked.length === 0 ? 0 : Math.min(...checked.map(c => parseFloat(c.value)));
+    }
+
+    function updateRatingCheckboxUI() {
+      document.querySelectorAll('.rating-list input').forEach(cb => {
+        cb.checked = parseFloat(cb.value) >= activeMinRating && activeMinRating > 0;
+      });
+    }
+
+    function applyFilter() {
+      activeCats = new Set(pendingCats);
+      activeMinRating = pendingMinRating;
+      activePriceMin = parseFloat(document.getElementById('priceMin').value) || 0;
+      activePriceMax = parseFloat(document.getElementById('priceMax').value) || 99999;
+      filterOpen = false;
+      document.getElementById('filterOverlay').classList.remove('open');
+      document.getElementById('filterBtn').classList.remove('active');
+      filterPackages();
+    }
+
+    function cancelFilter() {
+      pendingCats = new Set(activeCats);
+      pendingMinRating = activeMinRating;
+      filterOpen = false;
+      document.getElementById('filterOverlay').classList.remove('open');
+      document.getElementById('filterBtn').classList.remove('active');
+    }
+
+    function goDetails(btn) {
+      const card = btn.closest('.pkg-card');
+      window.location.href = 'trip-details.html?trip=' + card.dataset.trip;
+    }
+  </script>
+</body>
+</html>

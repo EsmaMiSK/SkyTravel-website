@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTravel - Booking</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/style-LL.css">
+</head>
+
+<body>
+
+
+    <header class="navbar">
+
+    <div class="logo">
+
+        <!-- LOGO ICON PATH -->
+         <a href="index.html">
+        <img src="img/project_logo.png" alt="logo">
+         </a>
+
+    </div>
+
+    <nav>
+
+    <a href="index.html#home" id="homeLink">Home</a>
+
+    <a href="index.html#destinations" id="destinationsLink">
+        Destinations
+    </a>
+
+    <a href="index.html#packages" id="packagesLink" class="active">
+        Packages
+    </a>
+
+    <a href="index.html#offers" id="offersLink">
+        Offers
+    </a>
+
+    <a href="index.html#contact" id="contactLink">
+        Contact
+    </a>
+
+    </nav>
+
+
+     <div class="search-container">
+            <input type="text" placeholder="Search..." class="search-input">
+            <div class="user-avatar">👤</div>
+        </div>
+    </nav>
+</header>
+
+    <div class="container">
+        <a href="trip-details.html" class="back-link">← Back</a>
+        <h2 class="booking-title">Booking</h2>
+        
+        <div class="summary-banner">
+            <img src="img/image17.png" alt="London">
+            <div class="banner-info">
+                <h4>London Trip</h4>
+                <p>📅 5 Days / 4 Nights &nbsp;|&nbsp; 📍 London, United Kingdom</p>
+            </div>
+            <div class="banner-price">1200 ﷼</div>
+        </div>
+
+        <div class="form-outer-box">
+            <form onsubmit="goToSuccess(event)">
+                <h3 class="section-title">Traveler Information</h3>
+                <div class="input-group"><label>Full Name</label><input type="text" placeholder="Enter your full name" required></div>
+                <div class="input-group"><label>ID Number</label><input type="text" placeholder="Enter your ID number" required></div>
+                <div class="input-group"><label>Phone</label><input type="tel" placeholder="Enter your phone number" required></div>
+                <div class="input-group"><label>Email</label><input type="email" placeholder="Enter your Email address" required></div>
+
+                <h3 class="section-title" style="margin-top: 20px;">Trip Summary</h3>
+                <div class="summary-subbox">
+                    <div class="summary-row"><span>Duration: 5 Days / 4 Nights</span><span>Hotel: Included</span></div>
+                    <div class="summary-row"><span>Traveler: 1 Adult</span><span>Flight: Round trip</span></div>
+                    <div class="total-row"><span>Total:</span><span>1200 ﷼</span></div>
+                </div>
+
+                <button type="submit" class="confirm-btn">Confirm Booking →</button>
+                <p class="lock-text">🔒 Your payment is secure & encrypted</p>
+                </form>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

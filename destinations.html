@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyTravel – Destinations</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="CSS/style-L.css">
+  <link rel="stylesheet" href="CSS/style-D.css">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <!-- LOGO ICON PATH -->
+         <a href="index.html">
+        <img src="img/project_logo.png" alt="logo">
+         </a>
+    </div>
+
+    <nav>
+
+    <a href="index.html#home" id="homeLink">Home</a>
+
+    <a href="index.html#destinations" id="destinationsLink" class="active">
+        Destinations
+    </a>
+
+    <a href="index.html#packages" id="packagesLink">
+        Packages
+    </a>
+
+    <a href="index.html#offers" id="offersLink">
+        Offers
+    </a>
+
+    <a href="index.html#contact" id="contactLink">
+        Contact
+    </a>
+
+    </nav>
+
+
+     <div class="search-container">
+            <input type="text" placeholder="Search..." class="search-input">
+            <div class="user-avatar">👤</div>
+        </div>
+    </nav>
+</header>
+
+  <div class="search-wrapper">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search destination..." oninput="filterDestinations()" />
+    <div class="search-divider"></div>
+    <button class="btn-filter" onclick="toggleFilter()" title="Filter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+    </button>
+    <button class="btn-clear" onclick="clearSearch()" title="Clear">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <h2 class="section-title">Popular Destinations</h2>
+
+  <div class="destinations-grid" id="destGrid">
+    <div class="dest-card" data-name="paris france" data-region="europe">
+      <img src="img/image1.png" alt="Paris, France" />
+      <div class="city-label">Paris, France</div>
+    </div>
+    <div class="dest-card" data-name="dubai uae" data-region="middle-east">
+      <img src="img/image2.png" alt="Dubai, UAE" />
+      <div class="city-label">Dubai, UAE</div>
+    </div>
+    <div class="dest-card" data-name="shanghai china" data-region="asia">
+      <img src="img/image3.png" alt="Shanghai, China" />
+      <div class="city-label">Shanghai, China</div>
+    </div>
+    <div class="dest-card" data-name="istanbul turkey" data-region="europe">
+      <img src="img/image4.png" alt="Istanbul, Turkey" />
+      <div class="city-label">Istanbul, Turkey</div>
+    </div>
+    <div class="dest-card" data-name="milan italy" data-region="europe">
+
+<img src="img/image18.png" alt="Milan, Italy" />
+      <div class="city-label">Milan, Italy</div>
+    </div>
+    <div class="dest-card" data-name="kuala lumpur malaysia" data-region="asia">
+      <img src="img/image19.png" alt="Kuala Lumpur, Malaysia" />
+      <div class="city-label">Kuala Lumpur, Malaysia</div>
+    </div>
+    <div class="dest-card" data-name="tbilisi georgia" data-region="europe">
+      <img src="img/image20.png" alt="Tbilisi, Georgia" />
+      <div class="city-label">Tbilisi, Georgia</div>
+    </div>
+    <div class="dest-card" data-name="interlaken switzerland" data-region="europe">
+      <img src="img/image21.png" alt="Interlaken, Switzerland" />
+      <div class="city-label">Interlaken, Switzerland</div>
+    </div>
+  </div>
+
+  <p class="no-results" id="noResults">No destinations found matching your search.</p>
+
+  <div class="filter-overlay" id="filterOverlay" onclick="closeFilterOutside(event)">
+    <div class="filter-panel" id="filterPanel">
+      <h3>Refine Results</h3>
+      <div class="filter-section-label">Region</div>
+      <div class="filter-tags">
+        <div class="filter-tag active" data-region="all" onclick="toggleRegionTag(this)">All <span class="tag-x">×</span></div>
+        <div class="filter-tag" data-region="europe" onclick="toggleRegionTag(this)">Europe <span class="tag-x">×</span></div>
+        <div class="filter-tag" data-region="asia" onclick="toggleRegionTag(this)">Asia <span class="tag-x">×</span></div>
+        <div class="filter-tag" data-region="middle-east" onclick="toggleRegionTag(this)">Middle East <span class="tag-x">×</span></div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-cancel" onclick="cancelFilter()">CANCEL</button>
+        <button class="btn-apply" onclick="applyFilter()">APPLY</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeRegion = 'all';
+    let pendingRegion = 'all';
+
+    function filterDestinations() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.dest-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesSearch = card.dataset.name.includes(query);
+        const matchesRegion = (activeRegion === 'all') || (card.dataset.region === activeRegion);
+        if (matchesSearch && matchesRegion) { card.style.display = 'block'; visible++; }
+        else { card.style.display = 'none'; }
+      });
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function clearSearch() { document.getElementById('searchInput').value = ''; filterDestinations(); }
+
+    function toggleFilter() {
+      document.getElementById('filterOverlay').classList.toggle('open');
+      pendingRegion = activeRegion;
+      updateTagUI();
+    }
+
+    function closeFilterOutside(e) {
+      if (e.target === document.getElementById('filterOverlay'))
+        document.getElementById('filterOverlay').classList.remove('open');
+    }
+
+    function toggleRegionTag(el) { pendingRegion = el.dataset.region; updateTagUI(); }
+
+    function updateTagUI() {
+      document.querySelectorAll('.filter-tag').forEach(t => {
+        t.classList.toggle('active', t.dataset.region === pendingRegion);
+      });
+    }
+
+    function applyFilter() {
+      activeRegion = pendingRegion;
+      document.getElementById('filterOverlay').classList.remove('open');
+      filterDestinations();
+    }
+
+    function cancelFilter() {
+      pendingRegion = activeRegion;
+      updateTagUI();
+      document.getElementById('filterOverlay').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
